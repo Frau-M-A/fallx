@@ -1,0 +1,14 @@
+Bilder der App. Die Dateinamen müssen genau so heißen, wie die App sie erwartet.
+
+assets/bilder/
+  ziffer.png, ziffer_freude.png, ziffer_denken.png, ziffer_zeigt.png,
+  ziffer_schlaeft.png            freigestellt, 480 × 480
+  karte_bhillamala.jpg (2:3), karte_bagdad.jpg (3:4), karte_theben.jpg (2:3)
+assets/bilder/szenen/            Story-Szenen als JPG
+assets/bilder/gegenstaende/      20 Gegenstände, je normal und _verblasst,
+                                 freigestellt, 256 × 256
+assets/bilder/figuren/           Mira, Can, Leyla, Radierer, freigestellt, 800 hoch
+
+Fehlt ein Bild, zeigt die App einen Platzhalter.
+Kommt eine neue Karte dazu, müssen die Stationen in
+lib/logik/skill_baum.dart (stationsPlaetze) auf ihren Weg gelegt werden.
