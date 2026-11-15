@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <!--
+    Wird beim Bauen durch den Wert von --base-href ersetzt
+    (z. B. /fallx/ für https://NAME.github.io/fallx/).
+  -->
+  <base href="/fallx/">
+
+  <meta charset="UTF-8">
+  <meta content="IE=Edge" http-equiv="X-UA-Compatible">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Mathe-Lernspiel: lineare Gleichungen">
+  <meta name="theme-color" content="#165A65">
+
+  <!-- iOS: als App auf dem Home-Bildschirm -->
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <meta name="apple-mobile-web-app-title" content="Fall X">
+  <link rel="apple-touch-icon" href="icons/Icon-192.png">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="favicon.png"/>
+
+  <title>Fall X – Die Zeitdetektive</title>
+  <link rel="manifest" href="manifest.json">
+
+  <style>
+    html, body { margin: 0; height: 100%; background: #F6EEDF; }
+    #lade {
+      position: fixed; inset: 0; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; gap: 18px;
+      font-family: system-ui, sans-serif; color: #2B2420; text-align: center;
+    }
+    #lade .titel { font-size: 28px; font-weight: 700; }
+    #lade .ring {
+      width: 44px; height: 44px; border-radius: 50%;
+      border: 5px solid #E3D6BE; border-top-color: #165A65;
+      animation: drehen 1s linear infinite;
+    }
+    @keyframes drehen { to { transform: rotate(360deg); } }
+    @media (prefers-reduced-motion: reduce) { #lade .ring { animation: none; } }
+  </style>
+</head>
+<body>
+  <!-- Ladeanzeige: verschwindet, sobald die App ihr erstes Bild zeigt. -->
+  <div id="lade" role="status">
+    <div class="titel">Fall X</div>
+    <div class="ring"></div>
+    <div>Die Zeitdetektive werden geladen …<br>Beim ersten Mal dauert das etwas.</div>
+  </div>
+  <noscript>Bitte JavaScript einschalten, damit Fall X starten kann.</noscript>
+  <script>
+    window.addEventListener('flutter-first-frame', function () {
+      var l = document.getElementById('lade');
+      if (l) l.remove();
+    });
+  </script>
+  <script src="flutter_bootstrap.js" async></script>
+</body>
+</html>
